@@ -1,6 +1,6 @@
 /**
  * Практична робота №2. Логіка та інтерактивність гри у JavaScript та DOM
- * Гра «Сапер» (Minesweeper) — Розділення Data Layer та DOM Rendering Layer
+ * Гра «Сапер» (Minesweeper) - Розділення Data Layer та DOM Rendering Layer
  */
 
 'use strict';
@@ -141,12 +141,12 @@ function openCell(row, col) {
 
   const cell = gameState.board[row][col];
 
-  // Якщо клітинка вже відкрита або позначена прапорцем — ігноруємо
+  // Якщо клітинка вже відкрита або позначена прапорцем - ігноруємо
   if (cell.state === 'opened' || cell.state === 'flagged') {
     return;
   }
 
-  // Якщо це перший клік у грі — генеруємо міни так, щоб (row, col) була безпечною
+  // Якщо це перший клік у грі - генеруємо міни так, щоб (row, col) була безпечною
   if (!gameState.firstClickDone) {
     gameState.firstClickDone = true;
     placeMines(gameState.board, gameState.rows, gameState.cols, gameState.minesCount, row, col);
@@ -166,7 +166,7 @@ function openCell(row, col) {
     return;
   }
 
-  // Якщо навколо немає мін — рекурсивно відкриваємо сусідню область
+  // Якщо навколо немає мін - рекурсивно відкриваємо сусідню область
   if (cell.neighborMines === 0) {
     revealEmptyCells(row, col);
   }
@@ -293,8 +293,8 @@ function updateHeaderDisplays() {
   } else {
     statusEmojiEl.textContent = '😊';
     statusBannerEl.textContent = gameState.firstClickDone
-      ? 'Статус: Гра триває — відкривайте безпечні клітинки'
-      : 'Статус: У процесі гри — зробіть перший хід (перший клік завжди безпечний)';
+      ? 'Статус: Гра триває - відкривайте безпечні клітинки'
+      : 'Статус: У процесі гри - зробіть перший хід (перший клік завжди безпечний)';
     statusBannerEl.className = 'status-banner status-banner--process';
   }
 }
